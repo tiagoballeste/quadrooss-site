@@ -256,6 +256,8 @@ export function WorkProjectsGrid() {
   const [isFilterTransitioning, setIsFilterTransitioning] = useState(false);
   const [gridColumnCount, setGridColumnCount] = useState(3);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const catalogRef = useRef<HTMLElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const ui = getUi(useLocale());
 
@@ -311,15 +313,32 @@ export function WorkProjectsGrid() {
     return () => observer.disconnect();
   }, [filteredProjects.length, hasMore, isFilterTransitioning, visibleCount]);
 
+  // Back to the top of the list before the grid changes. Otherwise, coming from
+  // deep in a long list, the shorter filtered list leaves the page parked on the
+  // footer with no project in sight.
+  const scrollToListTop = () => {
+    const catalog = catalogRef.current;
+    const results = resultsRef.current;
+    if (!catalog || !results) return;
+    const headerClearance = parseFloat(getComputedStyle(catalog).paddingTop) || 0;
+    const top = Math.max(
+      0,
+      results.getBoundingClientRect().top + window.scrollY - headerClearance,
+    );
+    if (window.scrollY <= top) return;
+    window.dispatchEvent(new CustomEvent("quad:scroll-to", { detail: { top } }));
+  };
+
   const selectFilter = (filter: Filter) => {
     if (filter === activeFilter) return;
+    scrollToListTop();
     setIsFilterTransitioning(true);
     setVisibleCount(PAGE_SIZE);
     setActiveFilter(filter);
   };
 
   return (
-    <section className="work-catalog" aria-label={ui.work.projects}>
+    <section className="work-catalog" aria-label={ui.work.projects} ref={catalogRef}>
       <aside className="work-catalog__sidebar">
         <div className="work-catalog__sidebar-inner">
           <p className="work-catalog__intro">{ui.work.intro}</p>
@@ -347,6 +366,7 @@ export function WorkProjectsGrid() {
         aria-busy={isFilterTransitioning}
         aria-live="polite"
         className="work-catalog__results"
+        ref={resultsRef}
       >
         <p className="sr-only">
           {ui.work.resultCount(filteredProjects.length, ui.work.roles[activeFilter])}

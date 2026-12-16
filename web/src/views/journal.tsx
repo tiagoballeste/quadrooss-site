@@ -1,5 +1,4 @@
 import { SiteNav } from "@/components/site-nav";
-import { JournalCta } from "@/components/journal-cta";
 import { JournalIndex, type JournalItem } from "@/components/journal-index";
 import { SiteFooter } from "@/components/site-footer";
 import { getUi } from "@/i18n/ui";
@@ -54,7 +53,6 @@ export function JournalView({ locale }: { locale: Locale }) {
     <main className="site-page work-index-page journal-page">
       <SiteNav />
       <JournalIndex items={ordered.map(toItem)} />
-      <JournalCta />
       <SiteFooter />
     </main>
   );

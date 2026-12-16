@@ -30,14 +30,12 @@ export function PersistentHeroVideo() {
         root.style.setProperty("--hero-video-y", "0px");
         root.style.setProperty("--hero-copy-opacity", "1");
         root.style.setProperty("--hero-copy-y", "0px");
-        root.style.setProperty("--hero-stats-opacity", "1");
         return;
       }
 
       const viewportHeight = Math.max(window.innerHeight, 1);
       const videoProgress = Math.min(scrollTop / (viewportHeight * 0.95), 1);
       const copyProgress = Math.min(scrollTop / (viewportHeight * 0.62), 1);
-      const statsProgress = Math.min(scrollTop / (viewportHeight * 0.62), 1);
 
       root.style.setProperty(
         "--hero-video-y",
@@ -50,10 +48,6 @@ export function PersistentHeroVideo() {
       root.style.setProperty(
         "--hero-copy-y",
         `${-(copyProgress * 14).toFixed(2)}px`,
-      );
-      root.style.setProperty(
-        "--hero-stats-opacity",
-        Math.max(0, 1 - statsProgress).toFixed(3),
       );
     },
     [isHome, reducedMotion],

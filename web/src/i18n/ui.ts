@@ -117,6 +117,11 @@ const pt = {
     watchSet: "Assistir o set",
     soundcloud: "Ouvir no SoundCloud ↗",
   },
+  contact: {
+    heroTitle: "Fechado com boas ideias, narrativas autênticas e marcas que somam.",
+    heroSub:
+      "Manda o contexto do que você tá pensando, escopo e tempo. A gente alinha o conceito e faz acontecer do jeito certo.",
+  },
   footer: {
     navigation: "Navigation",
     social: "Social",
@@ -237,6 +242,11 @@ const en: UiCopy = {
     portraitAlt: "Black and white portrait of Pedro Quadros wearing a beanie",
     watchSet: "Watch the set",
     soundcloud: "Listen on SoundCloud ↗",
+  },
+  contact: {
+    heroTitle: "Into good ideas, authentic stories and brands that add up.",
+    heroSub:
+      "Send me the context of what you have in mind, the scope and the timing. We line up the concept and make it happen the right way.",
   },
   footer: {
     navigation: "Navigation",

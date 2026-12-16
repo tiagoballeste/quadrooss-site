@@ -9,10 +9,21 @@ export function SmoothScroll() {
       "(prefers-reduced-motion: reduce)",
     );
 
+    // "quad:scroll-to" jumps straight to a position (detail: { top }), with
+    // no animation. The Work filter uses it to go back to the top of the list.
+    const targetOf = (event: Event) =>
+      Math.max(0, (event as CustomEvent<{ top?: number }>).detail?.top ?? 0);
+
     if (reducedMotion.matches) {
       const scrollToHero = () => window.scrollTo({ top: 0, left: 0 });
+      const jumpTo = (event: Event) =>
+        window.scrollTo({ top: targetOf(event), left: 0, behavior: "instant" });
       window.addEventListener("quad:scroll-hero", scrollToHero);
-      return () => window.removeEventListener("quad:scroll-hero", scrollToHero);
+      window.addEventListener("quad:scroll-to", jumpTo);
+      return () => {
+        window.removeEventListener("quad:scroll-hero", scrollToHero);
+        window.removeEventListener("quad:scroll-to", jumpTo);
+      };
     }
 
     const lenis = new Lenis({
@@ -53,11 +64,15 @@ export function SmoothScroll() {
             : 1 - Math.pow(-2 * progress + 2, 2) / 2,
       });
     };
+    const jumpTo = (event: Event) => {
+      lenis.scrollTo(targetOf(event), { immediate: true, force: true });
+    };
     window.addEventListener("quad:transition-start", stopForTransition);
     window.addEventListener("quad:transition-end", startAfterTransition);
     window.addEventListener("quad:modal-open", stopForModal);
     window.addEventListener("quad:modal-close", startAfterModal);
     window.addEventListener("quad:scroll-hero", scrollToHero);
+    window.addEventListener("quad:scroll-to", jumpTo);
 
     return () => {
       window.cancelAnimationFrame(frame);
@@ -66,6 +81,7 @@ export function SmoothScroll() {
       window.removeEventListener("quad:modal-open", stopForModal);
       window.removeEventListener("quad:modal-close", startAfterModal);
       window.removeEventListener("quad:scroll-hero", scrollToHero);
+      window.removeEventListener("quad:scroll-to", jumpTo);
       lenis.destroy();
     };
   }, []);

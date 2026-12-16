@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 
 /*
- * Contact page opening: a tall section with the title pinned in the middle of
+ * Contact page opening (also shown on the Home, right before the form): a tall section with the title pinned in the middle of
  * the screen. As the page scrolls, the words come in one after another (from
  * transparent and blurred to sharp) and the block straightens from a slight tilt.
  */
@@ -29,7 +29,17 @@ function Words({ text }: { text: string }) {
   );
 }
 
-export function ContactHero({ title, sub }: { title: string; sub: string }) {
+export function ContactHero({
+  title,
+  sub,
+  headingLevel = "h1",
+}: {
+  title: string;
+  sub: string;
+  /** The Home already has its h1, so there the block uses an h2. */
+  headingLevel?: "h1" | "h2";
+}) {
+  const Heading = headingLevel;
   const heroRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -76,9 +86,9 @@ export function ContactHero({ title, sub }: { title: string; sub: string }) {
     <section className="ct-hero" ref={heroRef}>
       <div className="ct-hero-sticky">
         <div className="ct-hero-inner" ref={innerRef}>
-          <h1 className="ct-hero-title">
+          <Heading className="ct-hero-title">
             <Words text={title} />
-          </h1>
+          </Heading>
           <p className="ct-hero-sub">
             <Words text={sub} />
           </p>

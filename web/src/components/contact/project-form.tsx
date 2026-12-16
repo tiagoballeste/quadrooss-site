@@ -28,7 +28,7 @@ type Step = {
 const COPY = {
   pt: {
     steps: [
-      { key: "name", type: "text", eyebrow: "ETAPA 01 DE 04", headline: "SALVEE. COMO POSSO TE CHAMAR?", subhead: "Sem formalidades nem pressão. Leva menos de um minuto, de verdade.", placeholder: "Seu nome ou o nome da sua marca..." },
+      { key: "name", type: "text", eyebrow: "ETAPA 01 DE 04", headline: "COMO VOCÊ GOSTARIA DE SER CHAMADO?", subhead: "Sem formalidades nem pressão. Leva menos de um minuto, de verdade.", placeholder: "Seu nome ou o nome da sua marca..." },
       { key: "email", type: "email", eyebrow: "ETAPA 02 DE 04", headline: "ME PASSA SEU EMAIL?", subhead: "Zero spam. Só quero ter salvo para mantermos o contato alinhado.", placeholder: "Digite seu endereço de e-mail..." },
       { key: "subject", type: "text", eyebrow: "ETAPA 03 DE 04", headline: "QUAL É O ASSUNTO PRINCIPAL?", subhead: "Dê um título curto ou contexto rápido para a gente se situar.", placeholder: "Ex: Campanha de Lançamento / Videoclipe / Conteúdo Digital..." },
       { key: "message", type: "textarea", eyebrow: "ETAPA 04 DE 04", headline: "CONTE UM POUCO SOBRE A IDEIA.", subhead: "Diga o essencial que a gente desenrola a partir daí.", placeholder: "Mesmo uma linha já é suficiente para começarmos..." },
@@ -52,7 +52,7 @@ const COPY = {
   },
   en: {
     steps: [
-      { key: "name", type: "text", eyebrow: "STEP 01 OF 04", headline: "HEY. WHAT SHOULD I CALL YOU?", subhead: "No formalities, no pressure. It takes less than a minute, really.", placeholder: "Your name or your brand’s name..." },
+      { key: "name", type: "text", eyebrow: "STEP 01 OF 04", headline: "WHAT SHOULD I CALL YOU?", subhead: "No formalities, no pressure. It takes less than a minute, really.", placeholder: "Your name or your brand’s name..." },
       { key: "email", type: "email", eyebrow: "STEP 02 OF 04", headline: "WHAT’S YOUR EMAIL?", subhead: "Zero spam. I just want to have it so we can stay in touch.", placeholder: "Type your email address..." },
       { key: "subject", type: "text", eyebrow: "STEP 03 OF 04", headline: "WHAT’S IT ABOUT?", subhead: "Give it a short title or some quick context so I know where we’re starting.", placeholder: "E.g. Launch campaign / Music video / Digital content..." },
       { key: "message", type: "textarea", eyebrow: "STEP 04 OF 04", headline: "TELL ME A BIT ABOUT THE IDEA.", subhead: "Just the essentials, we’ll work it out from there.", placeholder: "Even one line is enough to get us started..." },

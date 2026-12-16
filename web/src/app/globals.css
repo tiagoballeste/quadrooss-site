@@ -289,35 +289,6 @@ a {
   background: rgb(0 0 0 / 8%);
 }
 
-.idx-stats {
-  position: absolute;
-  z-index: 3;
-  right: var(--space-10);
-  bottom: var(--space-7);
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-ui);
-  opacity: var(--hero-stats-opacity, 1);
-  will-change: opacity;
-}
-
-.idx-stats div {
-  display: flex;
-  min-width: 180px;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding: 3px 0;
-  border-top: 1px solid var(--color-border-default);
-}
-
-.idx-stats div:first-child {
-  border-top: 0;
-}
-
-.idx-stats b {
-  font-weight: var(--font-weight-medium);
-}
-
 .idx-foot {
   position: absolute;
   z-index: 3;
@@ -1002,27 +973,32 @@ a {
    base styles are at the end of this file; these rules set the design system. */
 .contact-page .ct-page-outer,
 .contact-page .ct-hero,
+.site-home .ct-hero,
 .contact-page .msf-wrap {
   background: var(--color-canvas);
   color: var(--color-text-primary);
 }
 
-.contact-page .ct-hero-sticky {
+.contact-page .ct-hero-sticky,
+.site-home .ct-hero-sticky {
   padding-inline: var(--page-gutter);
 }
 
-.contact-page .ct-hero-inner {
+.contact-page .ct-hero-inner,
+.site-home .ct-hero-inner {
   max-width: var(--content-xl);
 }
 
-.contact-page .ct-hero-title {
+.contact-page .ct-hero-title,
+.site-home .ct-hero-title {
   color: var(--color-text-primary);
   font-size: var(--text-heading-lg);
   letter-spacing: var(--tracking-tight);
   line-height: 1.15;
 }
 
-.contact-page .ct-hero-sub {
+.contact-page .ct-hero-sub,
+.site-home .ct-hero-sub {
   max-width: var(--content-sm);
   color: var(--color-text-secondary);
   font-family: var(--font-sans);
@@ -3472,9 +3448,6 @@ html.is-page-transition::view-transition-new(root) {
     max-width: calc(100vw - (var(--page-gutter) * 2));
     font-size: clamp(16px, 5vw, 21px);
   }
-  .idx-stats { top: var(--space-20); right: var(--page-gutter); bottom: auto; }
-  .idx-stats { font-size: var(--text-micro); }
-  .idx-stats div { min-width: 132px; gap: calc(var(--space-4) + 2px); padding: 2px 0; }
   .about-reveal__stage { padding: var(--space-10) var(--page-gutter) var(--space-24); }
   .about-reveal__heading {
     width: min(100%, 34rem);
@@ -3984,13 +3957,13 @@ html[data-journal-arrival] .journal-post > :not(.journal-post__opening) {
 
 /* Hero: alto o bastante para a animação acontecer durante a rolagem;
    o título fica preso (sticky) no centro da tela enquanto revela. */
-:where(.contact-page) .ct-hero {
+:where(.contact-page, .site-home) .ct-hero {
   position: relative;
   width: 100%;
   height: 210vh;
   background: #0b0b0b;
 }
-:where(.contact-page) .ct-hero-sticky {
+:where(.contact-page, .site-home) .ct-hero-sticky {
   position: sticky;
   top: 0;
   height: 100vh;
@@ -4001,13 +3974,13 @@ html[data-journal-arrival] .journal-post > :not(.journal-post__opening) {
   box-sizing: border-box;
   overflow: hidden;
 }
-:where(.contact-page) .ct-hero-inner {
+:where(.contact-page, .site-home) .ct-hero-inner {
   max-width: 1100px;
   text-align: center;
   transform-origin: 0% 50%;
   will-change: transform;
 }
-:where(.contact-page) .ct-hero-title {
+:where(.contact-page, .site-home) .ct-hero-title {
   margin: 0;
   color: #fff;
   font-weight: 600;
@@ -4015,7 +3988,7 @@ html[data-journal-arrival] .journal-post > :not(.journal-post__opening) {
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
-:where(.contact-page) .ct-hero-sub {
+:where(.contact-page, .site-home) .ct-hero-sub {
   margin: 36px auto 0;
   max-width: 640px;
   color: rgba(255,255,255,0.72);
@@ -4023,16 +3996,16 @@ html[data-journal-arrival] .journal-post > :not(.journal-post__opening) {
   font-size: clamp(14px, 1.25vw, 17px);
   line-height: 1.65;
 }
-:where(.contact-page) .ct-hero .sr-word, :where(.contact-page) .ct-hero-inner .sr-word {
+:where(.contact-page, .site-home) .ct-hero .sr-word, :where(.contact-page, .site-home) .ct-hero-inner .sr-word {
   display: inline-block;
   will-change: opacity, filter;
 }
 @media (max-width: 760px) {
-  :where(.contact-page) .ct-hero { height: 180vh; }
-  :where(.contact-page) .ct-hero-sub { margin-top: 24px; }
+  :where(.contact-page, .site-home) .ct-hero { height: 180vh; }
+  :where(.contact-page, .site-home) .ct-hero-sub { margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(.contact-page) .ct-hero { height: auto; }
-  :where(.contact-page) .ct-hero-sticky { position: static; height: auto; min-height: 100vh; }
+  :where(.contact-page, .site-home) .ct-hero { height: auto; }
+  :where(.contact-page, .site-home) .ct-hero-sticky { position: static; height: auto; min-height: 100vh; }
 }
 

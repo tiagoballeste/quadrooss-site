@@ -1,6 +1,6 @@
 {
   "source": "https://vimeo.com/user214428166/videos",
-  "count": 71,
+  "count": 70,
   "projects": [
     {
       "title": "Rosewood",
@@ -26,19 +26,6 @@
         "video"
       ],
       "sourceOrder": 1,
-      "match": "manual"
-    },
-    {
-      "title": "Priscilla The Town",
-      "vimeoTitle": "PRISCILLA THE TOWN",
-      "vimeoId": "1138938075",
-      "href": "https://vimeo.com/1138938075",
-      "thumbnail": "https://i.vimeocdn.com/video/2085425776-5e92c3e396cd800f0d2d2b3923be47e802b3fb9a9e25f76c9ad6c30e89eed745-d_590x332?region=us",
-      "publishedAt": "2025-11-20T09:27:47-05:00",
-      "roles": [
-        "video"
-      ],
-      "sourceOrder": 2,
       "match": "manual"
     },
     {

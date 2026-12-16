@@ -1,4 +1,3 @@
-import { JournalCta } from "@/components/journal-cta";
 import { TransitionLink } from "@/components/page-transition";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -152,7 +151,6 @@ export function AboutView({ locale }: { locale: Locale }) {
           ) : null}
         </div>
       </div>
-      <JournalCta />
       <SiteFooter />
     </main>
   );
