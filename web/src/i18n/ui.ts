@@ -83,9 +83,6 @@ const pt = {
     more: "Mais do Journal",
     watch: "Assistir",
     opensOnYoutube: (title: string) => `${title} (abre no YouTube)`,
-    ctaTitle: "Bora trocar ideia?",
-    ctaLink: "Fale comigo →",
-    contact: "Contato",
   },
   archive: {
     label: "(Gallery)",
@@ -209,9 +206,6 @@ const en: UiCopy = {
     more: "More from the Journal",
     watch: "Watch",
     opensOnYoutube: (title: string) => `${title} (opens on YouTube)`,
-    ctaTitle: "Let's talk.",
-    ctaLink: "Get in touch →",
-    contact: "Contact",
   },
   archive: {
     label: "(Gallery)",

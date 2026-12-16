@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { JournalCard } from "@/components/journal-card";
-import { JournalCta } from "@/components/journal-cta";
 import { JournalPlayer } from "@/components/journal-player";
 import { TransitionLink } from "@/components/page-transition";
 import { SiteFooter } from "@/components/site-footer";
@@ -165,7 +164,6 @@ export function JournalPostView({ slug, locale }: { slug: string; locale: Locale
         ) : null}
       </article>
 
-      <JournalCta />
       <SiteFooter />
     </main>
   );
